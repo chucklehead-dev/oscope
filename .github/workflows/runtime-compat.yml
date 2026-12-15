@@ -35,6 +35,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Install GTK runtime for Glitter UI tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgtk-4-1
       - name: Install checksum-pinned comparison artifacts
         run: bash scripts/install-runtime-compat.sh "$GITHUB_WORKSPACE/.qualification/runtime-compat"
       - name: Resolve comparison graph and install pinned Hegel
