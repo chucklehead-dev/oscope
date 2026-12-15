@@ -35,4 +35,5 @@
                          {:hegel/origin "oscope.plotje/finite-geometry"}))))))]
     (is (:passed? result)
         (pr-str (select-keys result [:status :seed :failures :final :error])))
+    (is (pos? (:valid-test-cases result)))
     (is (false? (:flaky? result)))))

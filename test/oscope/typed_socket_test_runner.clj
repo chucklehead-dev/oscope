@@ -96,7 +96,7 @@
       (let [out-file (java.io.File. (str directory "/fixture-" index ".log"))
             err-file (java.io.File. (str directory "/fixture-" index ".err"))
             result (child/run!
-                    [executable "-Srepro" "-A:test-typed-socket" "-m"
+                    [executable "-Srepro" (child/test-alias "test-typed-socket") "-m"
                      "oscope.typed-socket-test-runner" "--fixture" (str index)]
                     {:out out-file :err err-file}
                     {:timeout-ms 120000 :settlement-ms 5000})

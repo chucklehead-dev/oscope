@@ -2,6 +2,13 @@
   "Test-only subprocess ownership. A termination request is not an exit receipt."
   (:require [jolt.process :as process]))
 
+(defn test-alias
+  "Fresh Jolt processes do not inherit the parent's networking profile."
+  [suite]
+  (str "-A" (when (= "1" (System/getenv "OSCOPE_TEST_RUNTIME_COMPAT"))
+              ":runtime-compat")
+       ":" suite))
+
 (defn- await-child [child milliseconds]
   (try
     (let [result (deref child milliseconds ::timeout)]

@@ -185,6 +185,21 @@
         :key typed-attribute-key
         :type :boolean}]}]}))
 
+(defn- await-local-export! [runtime]
+  ;; Remote receipt can precede the independent local commit. The first
+  ;; snapshot must see the row, and the remote must still be stalled.
+  (let [deadline (+ (System/nanoTime) (* 1000000 request-wait-ms))]
+    (loop []
+      (let [pipelines (:span-pipelines (embedded/status runtime))]
+        (require! (and (zero? (get-in pipelines [:remote :failed-span-count]))
+                       (zero? (get-in pipelines [:remote :exported-span-count])))
+                  "remote request settled before local export")
+        (when-not (= 1 (get-in pipelines [:local :exported-span-count]))
+          (require! (< (System/nanoTime) deadline)
+                    "local export did not complete while the remote was stalled")
+          (Thread/sleep 5)
+          (recur))))))
+
 (defn- await-ready [query]
   ;; Leave a separate scheduling envelope beyond the query's own timeout.
   (let [deadline (+ (System/currentTimeMillis) query-ready-wait-ms)]
@@ -365,6 +380,7 @@
             (require! (map? (deref (:received remote-peer)
                                    request-wait-ms ::not-received))
                       "remote exporter did not enter its deterministic stall")
+            (await-local-export! runtime)
             (require! (= [application-row]
                          (jdbc/fetch application
                                      "select id, state from application_state"))

@@ -5,11 +5,11 @@
 
 (def ^:private runtime-floor "0.8.6")
 (def ^:private root-driver-sha
-  "312812f0dfeff5498a6d1aa29b0476a97d8b65f3")
+  "2b340febd5b700f2ed50d388c61dd1cdf32917e7")
 (def ^:private ordinary-driver-sha
-  "3e3141fd29b335aa7bf2b6039fed7b3bbb4ebe04")
+  "2b340febd5b700f2ed50d388c61dd1cdf32917e7")
 (def ^:private woven-qualification-driver-sha
-  "3e3141fd29b335aa7bf2b6039fed7b3bbb4ebe04")
+  "2b340febd5b700f2ed50d388c61dd1cdf32917e7")
 (def ^:private aspect-sha
   "d5f42a309ac52ccd8dfa54d256fa2fa502d1fd7c")
 (def ^:private aspect-compiler-sha
@@ -71,7 +71,7 @@
       (first values))))
 
 (defn- embedded-compiler-selection? [workflow]
-  ;; Independently checked against chDB 3e3141f's immutable installer, not
+  ;; Independently checked against chDB 2b340fe's immutable installer, not
   ;; inferred from this workflow's own declarations or the local executable.
   (and (= "57e591d4d6481c5536858575ffc006cf5a41adbf"
           (workflow-pin workflow "PINNED_JOLT_SOURCE_SHA"))
@@ -345,7 +345,8 @@
     (is (false? (historical-producer-pair?
                  (assoc-in deps [:deps 'io.github.chucklehead-dev/jolt-chdb :local/root] "../..") workflow)))
     (is (false? (historical-producer-pair?
-                 deps (str/replace workflow woven-qualification-driver-sha root-driver-sha))))))
+                 deps (str/replace workflow woven-qualification-driver-sha
+                                    "3e3141fd29b335aa7bf2b6039fed7b3bbb4ebe04"))))))
 
 (deftest downgrade-mutations-are-rejected-causally
   (let [deps (edn/read-string (slurp "deps.edn"))

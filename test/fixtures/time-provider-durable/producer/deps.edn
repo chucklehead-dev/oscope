@@ -2,14 +2,14 @@
  :jolt/min-version "0.8.6"
  :deps {io.github.chucklehead-dev/jolt-chdb
         {:git/url "https://github.com/chucklehead-dev/jolt-chdb.git"
-         :git/sha "3e3141fd29b335aa7bf2b6039fed7b3bbb4ebe04"}
+         :git/sha "2b340febd5b700f2ed50d388c61dd1cdf32917e7"}
         ;; Both public coordinate identities must resolve to this one source.
         jolt-lang/time
-        {:git/url "https://github.com/chucklehead-dev/time.git"
-         :git/sha "2494b21b25cd959573c3e6050cd475e4bf302fdb"}
+        {:git/url "https://github.com/jolt-lang/time.git"
+         :git/sha "80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c"}
         io.github.jolt-lang/time
-        {:git/url "https://github.com/chucklehead-dev/time.git"
-         :git/sha "2494b21b25cd959573c3e6050cd475e4bf302fdb"}}
+        {:git/url "https://github.com/jolt-lang/time.git"
+         :git/sha "80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c"}}
  ;; Jolt builds do not implicitly embed a dependency's runtime resources.
  ;; The native workflow checks out this exact pinned chDB source tuple before
  ;; compiling, matching the established published Durable fixture pattern.

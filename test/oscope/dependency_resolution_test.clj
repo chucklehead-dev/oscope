@@ -22,7 +22,7 @@
 
 (def ^:private chdb-root
   (str "https___github.com_chucklehead-dev_jolt-chdb.git/"
-       "312812f0dfeff5498a6d1aa29b0476a97d8b65f3/"))
+       "2b340febd5b700f2ed50d388c61dd1cdf32917e7/"))
 
 (def ^:private prior-chdb-root
   (str "https___github.com_chucklehead-dev_jolt-chdb.git/"
@@ -173,18 +173,27 @@
                 (dependency-roots (:out result) dependency)))
       (is (false? (boolean (exact-coordinate? (:out result) dependency expected)))))))
 
-(deftest crypto-provider-is-explicit-and-matches-the-qualified-app-graph
+(deftest time-coordinates-resolve-to-one-upstream-source
   (let [result (dependency-report [])
-        expected "https___github.com_casselc_jolt-crypto.git/649c993780a0f269938c9c6afa3bae7e9709bb48/"
-        roots (dependency-roots (:out result) "jolt-crypto")]
+        roots (filter #(str/ends-with? % "/src")
+                      (dependency-roots (:out result) "_time.git/"))]
     (is (successful-report? result))
     (is (= 1 (count roots)))
-    (is (exact-coordinate? (:out result) "jolt-crypto" expected))
+    (is (str/includes? (str (first roots))
+                       "jolt-lang_time.git/80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c/src"))))
+
+(deftest crypto-provider-is-explicit-and-matches-the-qualified-app-graph
+  (let [result (dependency-report [])
+        expected "https___github.com_jolt-lang_crypto.git/3eee8b0578e7643070919e7c4ed65f817c91fb12/"
+        roots (dependency-roots (:out result) "crypto.git")]
+    (is (successful-report? result))
+    (is (= 1 (count roots)))
+    (is (exact-coordinate? (:out result) "crypto.git" expected))
     (is (false? (boolean (exact-coordinate?
                           (str/replace (str (:out result))
-                                       "649c993780a0f269938c9c6afa3bae7e9709bb48"
+                                       "3eee8b0578e7643070919e7c4ed65f817c91fb12"
                                        "5effcc89a3258499a79a2a3d69edad9e7800d1bf")
-                          "jolt-crypto" expected))))))
+                          "crypto.git" expected))))))
 
 (deftest timer-only-batch-sdk-is-a-causal-red-control
   (let [prior "d93846e40b837dcecb546fb59f6cb05ca639f054"

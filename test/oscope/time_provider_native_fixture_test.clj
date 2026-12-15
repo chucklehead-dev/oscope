@@ -4,10 +4,10 @@
             [clojure.test :refer [deftest is]]))
 
 (def ^:private fixture-root "test/fixtures/time-provider-durable")
-(def ^:private canonical-url "https://github.com/chucklehead-dev/time.git")
-(def ^:private canonical-sha "2494b21b25cd959573c3e6050cd475e4bf302fdb")
+(def ^:private canonical-url "https://github.com/jolt-lang/time.git")
+(def ^:private canonical-sha "80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c")
 (def ^:private chdb-url "https://github.com/chucklehead-dev/jolt-chdb.git")
-(def ^:private chdb-sha "3e3141fd29b335aa7bf2b6039fed7b3bbb4ebe04")
+(def ^:private chdb-sha "2b340febd5b700f2ed50d388c61dd1cdf32917e7")
 
 (defn- deps [fixture]
   (edn/read-string (slurp (str fixture-root "/" fixture "/deps.edn"))))
@@ -44,7 +44,7 @@
     ;; checked-in EDN data covered by the preceding controls.
     (is (str/includes? source "check_single_canonical_provider"))
     (is (str/includes? source "check_expected_duplicate_providers"))
-    (is (str/includes? source "https___github.com_chucklehead-dev_time.git/2494b21b25cd959573c3e6050cd475e4bf302fdb/src"))
+    (is (str/includes? source "https___github.com_jolt-lang_time.git/80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c/src"))
     (is (str/includes? source "https___github.com_jolt-lang_time.git/70dfb7981ef4ed70c5d142109d56a90edfb79cef/src"))
     (is (str/includes? source "build -m time-provider-durable.producer"))
     (is (str/includes? source "build -m time-provider-durable.reader"))))
