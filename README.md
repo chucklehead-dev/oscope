@@ -982,7 +982,13 @@ That narrower gate supplements rather than replaces `-M:test`; native adapter,
 real chDB, independent-reader, and standalone receiver coverage remain explicit
 local/release gates below.
 
-Run the real embedded database gate separately. It starts a real loopback
+Run the real embedded database gate separately. It gives each test a fresh
+process because chDB retains its storage path and in-memory tables across
+logical closes. Set JOLT_TEST_CHILD_EXECUTABLE to the same Jolt executable
+used by the parent when it differs from the one on PATH. On stock 0.8.34
+also set OSCOPE_TEST_RUNTIME_COMPAT=1 and run with -M:runtime-compat:test-chdb.
+
+The gate starts a real loopback
 server, ingests spans, logs, and metrics through OTLP/HTTP JSON, queries the
 canonical live source, renders the viewer, downloads Parquet, proves viewer
 traffic does not change telemetry counts, and closes the lifecycle twice:
