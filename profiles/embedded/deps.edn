@@ -22,7 +22,7 @@
          :git/sha "3eee8b0578e7643070919e7c4ed65f817c91fb12"}
         jolt-lang/db
         {:git/url "https://github.com/casselc/db.git"
-         :git/sha "cb06349c7ffe55e423021e402d4f182f4a27bcf7"}
+         :git/sha "3f724e7e1119161a44a70a47f0d9a0f3f365f704"}
         io.github.chucklehead-dev/jolt-otel-clickhouse
         {:git/url "https://github.com/chucklehead-dev/jolt-otel-clickhouse.git"
          :git/sha "dfbc9ea64962b25c2f38912daa1c5a7b7339deaf"}

@@ -200,8 +200,8 @@
                ["https___github.com_casselc_data.json.git/97298fd8a67a6d4ee3eb1346d5e184beb9565b90/"
                 "org.clojure/data.json/97298fd8a67a6d4ee3eb1346d5e184beb9565b90/"]]
    :current-db [["casselc_db.git" "jolt-lang/db"]
-                ["https___github.com_casselc_db.git/cb06349c7ffe55e423021e402d4f182f4a27bcf7/"
-                 "jolt-lang/db/cb06349c7ffe55e423021e402d4f182f4a27bcf7/"]]
+                ["https___github.com_casselc_db.git/3f724e7e1119161a44a70a47f0d9a0f3f365f704/"
+                 "jolt-lang/db/3f724e7e1119161a44a70a47f0d9a0f3f365f704/"]]
    :reviewed-db [["casselc_db.git" "jolt-lang/db"]
                  ["https___github.com_casselc_db.git/6db791634e5a4c65c24646833b2e82d3a5d7a121/"
                   "jolt-lang/db/6db791634e5a4c65c24646833b2e82d3a5d7a121/"]]

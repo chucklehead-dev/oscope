@@ -24,7 +24,7 @@ precedence; this profile is not an override mechanism.
 
 The checked-in profile is the dependency authority. At this revision it pins
 `casselc/otel` `8110c12f`, `jolt-chdb` `2b340feb`,
-`jolt-otel-clickhouse` `dfbc9ea6`, `casselc/db` `cb06349c`, and
+`jolt-otel-clickhouse` `dfbc9ea6`, `casselc/db` `3f724e7e`, and
 `casselc/data.json` `97298fd8`; the fixture asserts that resolved graph. Do
 not copy older pin values from issue history or from an application's distinct
 resolved graph.
@@ -93,7 +93,7 @@ does not establish constructor acquisition or face-transfer correctness.
 
 The checked-in `test/fixtures/minimal-embedded-app` fixture resolves the
 profile and asserts the exact dependency revisions. Its application coordinate
-selects merged `casselc/db` `cb06349c` under the canonical `jolt-lang/db`
+selects merged `casselc/db` `3f724e7e` under the canonical `jolt-lang/db`
 key and optimized `casselc/data.json` `97298fd8`. Root and embedded-profile
 dependencies explicitly select the same pair, so the old transitive database
 cannot select a second time provider by resolution order. Historical DB `96324713`
@@ -177,7 +177,7 @@ contains the interruptible upstream HTTP behavior in the integrated
 `eab6b78d5957f88690faf6768360572a3f185341`. Its documented consumer migration
 must be applied by Samizdat itself because dependency aliases do not propagate.
 
-The provider lineage needed by the modeled graph is converged. The published driver and embedded profile both select `casselc/db` `cb06349c`
+The provider lineage needed by the modeled graph is converged. The embedded profile advances the published driver’s transitive DB pin to `casselc/db` `3f724e7e`
 under the canonical `jolt-lang/db` key. The historical convergence check starts
 at reviewed provider `6db79163`. The updated
 `test/fixtures/samizdat-converged-db-graph` models Samizdat's required repoint

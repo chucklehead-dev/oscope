@@ -7,7 +7,7 @@
         ;; profile's transitive jolt-chDB dependency uses the same key.
         jolt-lang/db
         {:git/url "https://github.com/casselc/db.git"
-         :git/sha "cb06349c7ffe55e423021e402d4f182f4a27bcf7"}
+         :git/sha "3f724e7e1119161a44a70a47f0d9a0f3f365f704"}
         ;; Preserve the application's interruptible HTTP contract under the
         ;; same canonical key used by Samizdat after its provider migration.
         jolt-lang/http-client
