@@ -46,3 +46,19 @@ The local evidence root is
 This run excludes external AWS, woven compiler recovery, GTK packaging
 and hosted oscope CI. The 0.8.6 UI result does not qualify Durable on that
 runtime.
+
+## Hosted qualification boundary
+
+The 0.8.34 UI and HTTP job installs the GTK 4 runtime and compiles the test
+namespaces in a separate process before opening the loopback listener.
+On two hosted runs and locally, the cold compilation path reported
+`jolt.net wake-read` with native error 2 and the listener refused the export.
+Resolving `jolt.ffi/errno` ahead of time alone did not help. The same 53
+assertions passed locally with the compiled namespaces. This gate tests a
+fresh process with a populated compilation cache. Cold-cache startup remains
+an open networking issue for promotion. No socket error is suppressed or
+retried, and the production runtime selection is unchanged.
+
+Two source-built 0.8.6 jobs also set Git's local abbreviation length to
+eight. The default grew to nine on the hosted checkouts. The source SHAs,
+expected version strings and exact equality checks remain unchanged.

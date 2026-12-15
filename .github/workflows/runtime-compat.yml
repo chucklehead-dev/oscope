@@ -45,6 +45,13 @@ jobs:
         run: |
           "$JOLT_BIN" -Srepro -P -A:runtime-compat:test-headless
           "$JOLT_BIN" -Srepro -A:runtime-compat:test-headless -m hegel.install
+      # With a cold 0.8.34 compilation cache the loopback server can fail
+      # in jolt.net wake-read (errno 2). Compile without opening a listener,
+      # then run every assertion once in a fresh process.
+      - name: Compile HTTP and UI test namespaces
+        run: |
+          "$JOLT_BIN" -Srepro -A:runtime-compat:upstream-http-client:test -e \
+            "(require 'oscope.native-test 'oscope.langfuse-profile-test) (shutdown-agents)"
       - name: Upstream HTTP client and UI adapters
         run: |
           "$JOLT_BIN" -Srepro -A:runtime-compat:upstream-http-client:test -e \

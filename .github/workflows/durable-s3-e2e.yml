@@ -157,7 +157,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends uuid-dev
       - name: Provision pinned Chez for the aspect compiler
-        run: make -C .qualification/jolt deps JOLT_SYSTEM_CHEZ=
+        run: |
+          # tools/version.sh uses git rev-parse --short. Keep the pinned
+          # banner stable as the fork's object count grows.
+          git -C .qualification/jolt config core.abbrev 8
+          make -C .qualification/jolt deps JOLT_SYSTEM_CHEZ=
       - name: Assert aspect compiler version
         run: >-
           test "$(.qualification/jolt/bin/jolt --version)"
