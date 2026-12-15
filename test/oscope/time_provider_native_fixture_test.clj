@@ -7,7 +7,7 @@
 (def ^:private canonical-url "https://github.com/jolt-lang/time.git")
 (def ^:private canonical-sha "80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c")
 (def ^:private chdb-url "https://github.com/chucklehead-dev/jolt-chdb.git")
-(def ^:private chdb-sha "2b340febd5b700f2ed50d388c61dd1cdf32917e7")
+(def ^:private chdb-sha "6e30933169a39fb4f2f1fcf25150802f81e8e5f0")
 
 (defn- deps [fixture]
   (edn/read-string (slurp (str fixture-root "/" fixture "/deps.edn"))))

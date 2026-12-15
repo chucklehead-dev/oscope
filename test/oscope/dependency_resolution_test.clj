@@ -22,7 +22,7 @@
 
 (def ^:private chdb-root
   (str "https___github.com_chucklehead-dev_jolt-chdb.git/"
-       "2b340febd5b700f2ed50d388c61dd1cdf32917e7/"))
+       "6e30933169a39fb4f2f1fcf25150802f81e8e5f0/"))
 
 (def ^:private prior-chdb-root
   (str "https___github.com_chucklehead-dev_jolt-chdb.git/"

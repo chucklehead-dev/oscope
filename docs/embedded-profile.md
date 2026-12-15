@@ -23,7 +23,7 @@ precedence; this profile is not an override mechanism.
 ## Qualification boundary
 
 The checked-in profile is the dependency authority. At this revision it pins
-`casselc/otel` `8110c12f`, `jolt-chdb` `2b340feb`,
+`casselc/otel` `8110c12f`, `jolt-chdb` `6e309331`,
 `jolt-otel-clickhouse` `dfbc9ea6`, `casselc/db` `3f724e7e`, and
 `casselc/data.json` `97298fd8`; the fixture asserts that resolved graph. Do
 not copy older pin values from issue history or from an application's distinct
@@ -170,14 +170,14 @@ the same canonical-key repoint for its real SQLite-plus-Durable process.
 
 The current embedded profile selects OTel
 `8110c12f058e1d6902fe6dad0f370d9a8b3a2ec2`, jolt-chDB
-`2b340febd5b700f2ed50d388c61dd1cdf32917e7`, and jolt-otel-clickhouse
+`6e30933169a39fb4f2f1fcf25150802f81e8e5f0`, and jolt-otel-clickhouse
 `dfbc9ea64962b25c2f38912daa1c5a7b7339deaf`. OTel's provider-convergence merge
 contains the interruptible upstream HTTP behavior in the integrated
 `casselc/http-client` revision
 `eab6b78d5957f88690faf6768360572a3f185341`. Its documented consumer migration
 must be applied by Samizdat itself because dependency aliases do not propagate.
 
-The provider lineage needed by the modeled graph is converged. The embedded profile advances the published driver’s transitive DB pin to `casselc/db` `3f724e7e`
+The provider lineage needed by the modeled graph is converged. The embedded profile and the published driver both pin `casselc/db` `3f724e7e`
 under the canonical `jolt-lang/db` key. The historical convergence check starts
 at reviewed provider `6db79163`. The updated
 `test/fixtures/samizdat-converged-db-graph` models Samizdat's required repoint

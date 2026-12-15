@@ -10,7 +10,7 @@
          :git/sha "35d1d7f9ebdc796ee9bd4c80745298b2c8b7fdf8"}
         io.github.chucklehead-dev/jolt-chdb
         {:git/url "https://github.com/chucklehead-dev/jolt-chdb.git"
-         :git/sha "2b340febd5b700f2ed50d388c61dd1cdf32917e7"}
+         :git/sha "6e30933169a39fb4f2f1fcf25150802f81e8e5f0"}
         jolt-lang/time
         {:git/url "https://github.com/jolt-lang/time.git"
          :git/sha "80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c"}

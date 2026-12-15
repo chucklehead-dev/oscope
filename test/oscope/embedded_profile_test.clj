@@ -186,8 +186,8 @@
            "io.github.casselc/otel/8110c12f058e1d6902fe6dad0f370d9a8b3a2ec2/"]]
    :chdb [["chucklehead-dev_jolt-chdb.git"
            "io.github.chucklehead-dev/jolt-chdb"]
-          ["https___github.com_chucklehead-dev_jolt-chdb.git/2b340febd5b700f2ed50d388c61dd1cdf32917e7/"
-           "io.github.chucklehead-dev/jolt-chdb/2b340febd5b700f2ed50d388c61dd1cdf32917e7/"]]
+          ["https___github.com_chucklehead-dev_jolt-chdb.git/6e30933169a39fb4f2f1fcf25150802f81e8e5f0/"
+           "io.github.chucklehead-dev/jolt-chdb/6e30933169a39fb4f2f1fcf25150802f81e8e5f0/"]]
    :historical-chdb [["chucklehead-dev_jolt-chdb.git"
                       "io.github.chucklehead-dev/jolt-chdb"]
                      ["https___github.com_chucklehead-dev_jolt-chdb.git/dbc2db22130c7e783739c79bc24691dcbba21906/"

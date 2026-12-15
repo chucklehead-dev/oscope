@@ -49,7 +49,7 @@
         ;; README retains the historical qualification receipt; live CI uses
         ;; the current driver/native qualification coordinate independently.
         historical-durable-sha "dbc2db22130c7e783739c79bc24691dcbba21906"
-        live-driver-sha "2b340febd5b700f2ed50d388c61dd1cdf32917e7"
+        live-driver-sha "6e30933169a39fb4f2f1fcf25150802f81e8e5f0"
         aspect-sha "d5f42a309ac52ccd8dfa54d256fa2fa502d1fd7c"
         compiler-sha "f00bc93bdd8274b14087b74272aadeffb60e0447"
         compiler-version "jolt v0.8.6-5-gf00bc93b"

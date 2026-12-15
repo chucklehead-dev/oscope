@@ -1121,7 +1121,7 @@ env JOLT_CHDB_LIB=/path/to/libchdb.so \
   `eab6b78d5957f88690faf6768360572a3f185341`
 - `chucklehead-dev/jolt-otel-clickhouse` `e5190e8573328ddc03912da227e5f48d00bab6d8`
 - `chucklehead-dev/jolt-otel-viewer` `5723a7c28c3bb3ae7cb27f9856b90463e77df523`
-- `chucklehead-dev/jolt-chdb` `2b340febd5b700f2ed50d388c61dd1cdf32917e7`
+- `chucklehead-dev/jolt-chdb` `6e30933169a39fb4f2f1fcf25150802f81e8e5f0`
   (historical Durable recovery baseline `dbc2db22130c7e783739c79bc24691dcbba21906`)
 - `chucklehead-dev/jolt-aspect-packs` `d5f42a309ac52ccd8dfa54d256fa2fa502d1fd7c`
 - `casselc/jolt` `f00bc93bdd8274b14087b74272aadeffb60e0447`

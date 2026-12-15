@@ -1,5 +1,7 @@
 # Published driver qualification · 2026-12-14
 
+The [December 15 qualification](drivers-published.md) covers the current published driver.
+
 See the [subsequent published DB qualification](db-published.md) for the new DB pin and native fixture isolation.
 
 [Driver PR 304](https://github.com/chucklehead-dev/jolt-chdb/pull/304) merged with 20 successful checks. Root, embedded and minimal app classpaths each selected one driver at `2b340febd5b700f2ed50d388c61dd1cdf32917e7` from Git. The writer uses the fixture's ordinary profile. No local driver checkout or local dependency substitution was used. The fixture references this repository's embedded profile by design.

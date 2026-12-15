@@ -2,7 +2,7 @@
  :jolt/min-version "0.8.6"
  :deps {io.github.chucklehead-dev/jolt-chdb
         {:git/url "https://github.com/chucklehead-dev/jolt-chdb.git"
-         :git/sha "2b340febd5b700f2ed50d388c61dd1cdf32917e7"}
+         :git/sha "6e30933169a39fb4f2f1fcf25150802f81e8e5f0"}
         ;; Keep this independent root explicit: transitive reconciliation is
         ;; not evidence that a separately compiled reader selects one owner.
         jolt-lang/time

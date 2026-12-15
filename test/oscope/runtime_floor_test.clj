@@ -5,11 +5,11 @@
 
 (def ^:private runtime-floor "0.8.6")
 (def ^:private root-driver-sha
-  "2b340febd5b700f2ed50d388c61dd1cdf32917e7")
+  "6e30933169a39fb4f2f1fcf25150802f81e8e5f0")
 (def ^:private ordinary-driver-sha
-  "2b340febd5b700f2ed50d388c61dd1cdf32917e7")
+  "6e30933169a39fb4f2f1fcf25150802f81e8e5f0")
 (def ^:private woven-qualification-driver-sha
-  "2b340febd5b700f2ed50d388c61dd1cdf32917e7")
+  "6e30933169a39fb4f2f1fcf25150802f81e8e5f0")
 (def ^:private aspect-sha
   "d5f42a309ac52ccd8dfa54d256fa2fa502d1fd7c")
 (def ^:private aspect-compiler-sha
