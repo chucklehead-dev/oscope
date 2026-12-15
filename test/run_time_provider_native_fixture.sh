@@ -25,7 +25,7 @@ provider_roots() {
 
 canonical_time_root() {
   case "$1" in
-    */https___github.com_chucklehead-dev_time.git/2494b21b25cd959573c3e6050cd475e4bf302fdb/src) return 0 ;;
+    */https___github.com_jolt-lang_time.git/80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c/src) return 0 ;;
     *) return 1 ;;
   esac
 }

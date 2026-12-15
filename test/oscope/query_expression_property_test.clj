@@ -135,6 +135,7 @@
                                {:hegel/origin "plotje-expression/bounds-drift"}))))))]
     (is (:passed? result)
         (pr-str (select-keys result [:status :seed :failures :final :error])))
+    (is (pos? (:valid-test-cases result)))
     (is (false? (:flaky? result)))))
 
 (deftest invalid-expression-mutants-fail-closed-before-query-execution

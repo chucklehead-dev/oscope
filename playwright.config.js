@@ -5,6 +5,7 @@ const baseURL = `http://127.0.0.1:${port}`;
 const joltCommand = process.env.JOLT_WRAPPER
   ? `${process.env.JOLT_WRAPPER} jolt`
   : "jolt";
+const runtimeAlias = process.env.OSCOPE_TEST_RUNTIME_COMPAT === "1" ? ":runtime-compat" : "";
 
 module.exports = defineConfig({
   testDir: "test/browser",
@@ -25,14 +26,14 @@ module.exports = defineConfig({
   },
   webServer: [
     {
-      command: `${joltCommand} -M:typed-browser-server`,
+      command: `${joltCommand} -M${runtimeAlias}:typed-browser-server`,
       url: `${baseURL}/healthz`,
       timeout: 120_000,
       reuseExistingServer: false,
       env: {...process.env, OSCOPE_PORT: String(port)},
     },
     {
-      command: `${joltCommand} -M:typed-log-browser-server`,
+      command: `${joltCommand} -M${runtimeAlias}:typed-log-browser-server`,
       url: "http://127.0.0.1:18319/healthz",
       timeout: 120_000,
       reuseExistingServer: false,

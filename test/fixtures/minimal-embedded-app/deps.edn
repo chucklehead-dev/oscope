@@ -7,7 +7,7 @@
         ;; profile's transitive jolt-chDB dependency uses the same key.
         jolt-lang/db
         {:git/url "https://github.com/casselc/db.git"
-         :git/sha "cb06349c7ffe55e423021e402d4f182f4a27bcf7"}
+         :git/sha "3f724e7e1119161a44a70a47f0d9a0f3f365f704"}
         ;; Preserve the application's interruptible HTTP contract under the
         ;; same canonical key used by Samizdat after its provider migration.
         jolt-lang/http-client
@@ -18,4 +18,14 @@
         org.clojure/data.json
         {:git/url "https://github.com/casselc/data.json.git"
          :git/sha "97298fd8a67a6d4ee3eb1346d5e184beb9565b90"}}
- :aliases {:test {:main-opts ["-m" "minimal-embedded-app"]}}}
+ :aliases
+ {:test {:main-opts ["-m" "minimal-embedded-app"]}
+  ;; The consumer must select both identities. Upstream requires Jolt 0.8.25.
+  :upstream-http-client
+  {:override-deps
+   {io.github.casselc/http-client
+    {:git/url "https://github.com/jolt-lang/http-client.git"
+     :git/sha "7e522ac4f2e0e918b288c3a8b87d529361e09fa7"}
+    jolt-lang/http-client
+    {:git/url "https://github.com/jolt-lang/http-client.git"
+     :git/sha "7e522ac4f2e0e918b288c3a8b87d529361e09fa7"}}}}}

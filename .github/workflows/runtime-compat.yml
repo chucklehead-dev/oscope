@@ -1,0 +1,107 @@
+name: Jolt 0.8.34 compatibility
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 8 * * *"
+  pull_request:
+    paths:
+      - .github/workflows/runtime-compat.yml
+      - scripts/install-runtime-compat.sh
+      - deps.edn
+      - profiles/embedded/deps.edn
+      - src/**
+      - test/**
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    name: Stock Jolt 0.8.34 / chDB ${{ matrix.chdb }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # The embedded exporter fences integer DateTime64 semantics to this build.
+        chdb: ["26.7.3"]
+    env:
+      OSCOPE_TEST_RUNTIME_COMPAT: "1"
+      HEGEL_SEED: ${{ github.event_name == 'schedule' && github.run_id || '' }}
+      CHDB_COMPAT_VERSION: ${{ matrix.chdb }}
+      JOLT_CACHE_DIR: ${{ github.workspace }}/.qualification/jolt-0834-cache
+      JOLT_CHDB_LIB: ${{ github.workspace }}/.qualification/runtime-compat/libchdb.so
+      HEGEL_CACHE_DIR: ${{ github.workspace }}/.qualification/runtime-compat/hegel
+      JOLT_BIN: ${{ github.workspace }}/.qualification/runtime-compat/jolt-v0.8.34-x86_64-linux/jolt
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install GTK runtime for Glitter UI tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgtk-4-1
+      - name: Install checksum-pinned comparison artifacts
+        run: bash scripts/install-runtime-compat.sh "$GITHUB_WORKSPACE/.qualification/runtime-compat"
+      - name: Resolve comparison graph and install pinned Hegel
+        run: |
+          "$JOLT_BIN" -Srepro -P -A:runtime-compat:test-headless
+          "$JOLT_BIN" -Srepro -A:runtime-compat:test-headless -m hegel.install
+      # With a cold 0.8.34 compilation cache the loopback server can fail
+      # in jolt.net wake-read (errno 2). Compile without opening a listener,
+      # then run every assertion once in a fresh process.
+      - name: Compile HTTP and UI test namespaces
+        run: |
+          "$JOLT_BIN" -Srepro -A:runtime-compat:upstream-http-client:test -e \
+            "(require 'oscope.native-test 'oscope.langfuse-profile-test) (shutdown-agents)"
+      - name: Upstream HTTP client and UI adapters
+        run: |
+          "$JOLT_BIN" -Srepro -A:runtime-compat:upstream-http-client:test -e \
+            "(require 'oscope.native-test 'oscope.langfuse-profile-test)
+             (let [r (clojure.test/run-tests 'oscope.native-test 'oscope.langfuse-profile-test)]
+               (System/exit (if (and (pos? (:test r)) (zero? (+ (:fail r) (:error r)))) 0 1)))"
+      - name: Upstream JSON and HTTP together
+        run: |
+          central='{:mvn/repos {"central" {:url "https://repo.maven.apache.org/maven2/"}}}'
+          graph=runtime-compat:upstream-json:upstream-http-client:test
+          cp=$("$JOLT_BIN" -Srepro -Sdeps "$central" "-A:$graph" -Spath)
+          [[ "$cp" == *data.json-2.5.2.jar* && "$cp" != *casselc_data.json* ]]
+          [[ "$cp" == *jolt-lang_http-client.git/7e522ac4* && "$cp" != *casselc_http-client* ]]
+          timeout -k 10s 300s "$JOLT_BIN" -Srepro -Sdeps "$central" "-M:$graph"
+      - name: Upstream HTTP cancellation and embedded recovery
+        env:
+          OSCOPE_TEST_UPSTREAM_HTTP: "1"
+          OSCOPE_EMBEDDED_NATIVE_RECEIPT: ${{ runner.temp }}/embedded-http.edn
+        run: |
+          cp=$(cd test/fixtures/minimal-embedded-app && "$JOLT_BIN" -Srepro -A:upstream-http-client:test -Spath)
+          [[ "$cp" == *jolt-lang_http-client.git/7e522ac4* && "$cp" != *casselc_http-client* ]]
+          bash test/run_embedded_native_profile.sh
+      - name: Hegel properties and stateful swarms
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=10s 300s "$JOLT_BIN" \
+            -Srepro -A:runtime-compat:test-headless -m oscope.runtime-compat-test 2>&1 | tee "$RUNNER_TEMP/properties.log"
+      - name: Existing aggregate gate (required; no compatibility claim from properties alone)
+        run: |
+          set -o pipefail
+          timeout --signal=TERM --kill-after=10s 600s "$JOLT_BIN" \
+            -Srepro -M:runtime-compat:test-headless 2>&1 | tee "$RUNNER_TEMP/aggregate.log"
+      - name: Qualify typed sockets and isolated Durable fixtures
+        run: |
+          set -o pipefail
+          export JOLT_TEST_CHILD_EXECUTABLE="$JOLT_BIN"
+          timeout -k 10s 650s "$JOLT_BIN" -Srepro -M:runtime-compat:test-typed-socket \
+            2>&1 | tee "$RUNNER_TEMP/socket.log"
+          grep -Fx ':typed-socket-qualified' "$RUNNER_TEMP/socket.log"
+          timeout -k 5s 415s "$JOLT_BIN" -Srepro -M:runtime-compat:test-durable \
+            2>&1 | tee "$RUNNER_TEMP/durable.log"
+          grep -E '^:durable-native-total .*:test 6([, }]|$)' "$RUNNER_TEMP/durable.log"
+      - name: Preserve test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-compat-oscope-${{ matrix.chdb }}
+          path: |
+            ${{ runner.temp }}/properties.log
+            ${{ runner.temp }}/aggregate.log
+            ${{ runner.temp }}/socket.log
+            ${{ runner.temp }}/durable.log
+            ${{ runner.temp }}/embedded-http.edn

@@ -1,0 +1,28 @@
+{:runtime "0.8.34" :floor-controls "0.8.6" :platform :linux-amd64
+ :hegel {:version "0.9.2" :sha "21f20a3b534aa1ab0d1eb39a481ced00fef2e948"
+         :libhegel "0.53.2" :sha256 "ce6cc514aac3d2c6e557bf9520b3af6280b3bb735a4d736e882d0344b1476bd2"}
+ :hosted-ci-run? false :release-qualified? false
+ :evidence-root "/home/chuck/ai-src/artifacts/jolt-0834-compat-20261214"
+ :logs
+ [{:file "oscope-headless-final.log" :exit 0 :result :passed
+   :sha256 "0305a40cf7b6c76ccfe041039ce487080bfa3b0a226772522dfacfe364ea56ea"}
+  {:file "oscope-stock-json2.log" :exit 0 :result :passed
+   :sha256 "1ebd08a08961d89636d71cc19b23e15639f71d39c747f03c3e2a338c49aef82e"}
+  {:file "oscope-hegel-final.log" :exit 0 :result :passed
+   :sha256 "674c8968c970beadf54768c8a0bdc6e644204301a019b3ee7baf3230cc3e8e98"}
+  {:file "http-ui-final.log" :exit 0 :result :passed
+   :sha256 "c53b8af4797d22d871b90f3a78a9429452ba5d3dc379a9f998efdf05881ae5b1"}
+  {:file "floor-ui-aggregate.log" :exit 0 :result :passed
+   :sha256 "d613278fab31adc6f326f98d8b4c09641036891fc7b0452c3aaf5f9273c6c149"}
+  {:file "oscope-floor-final.log" :exit 0 :result :passed
+   :sha256 "938015fbf998feb5db006a49a9614dd4f9a910cf9fc822e8a5d73d433a8bd0ed"}
+  {:file "browser-stock.log" :exit 0 :result :passed
+   :sha256 "4388376b5f1aaa6badf7324e83afa2af56c30a87088a678f2e93f36d0e21b81a"}
+  {:file "published-writer-final.log" :exit 1 :result :failed
+   :sha256 "9d321a47d5cd9d76d38d3664b7179069e575191fa5db72a6b21f7c4f34638ba0"}
+  {:file "otel-upstream.log" :exit 1 :result :failed
+   :sha256 "9c1764706d08deb593789f0e2af1a4354ac3ba9665d70d6c835b6bb9ef4d919d"}
+  {:file "oscope-joined.log" :exit 1 :result :failed
+   :sha256 "72d6d60c46f9030f01ed45843dbf797df27b1ea5f2f1b9ad317dbfaf07a450c8"}
+  {:file "http-up1.log" :exit 0 :result :failed
+   :sha256 "ff61b8b3bc12716bbc7a338f9ebc57a4ec4b4430a9baee678aa295f5f62b4505"}]}

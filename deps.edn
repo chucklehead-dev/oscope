@@ -10,16 +10,21 @@
          :git/sha "35d1d7f9ebdc796ee9bd4c80745298b2c8b7fdf8"}
         io.github.chucklehead-dev/jolt-chdb
         {:git/url "https://github.com/chucklehead-dev/jolt-chdb.git"
-         :git/sha "312812f0dfeff5498a6d1aa29b0476a97d8b65f3"}
-        ;; Select the canonical time provider independently of transitive order.
+         :git/sha "6e30933169a39fb4f2f1fcf25150802f81e8e5f0"}
+        jolt-lang/time
+        {:git/url "https://github.com/jolt-lang/time.git"
+         :git/sha "80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c"}
+        ;; Upstream time 0.0.15 supports the 0.8.6 floor and strict ns parsing.
+        io.github.jolt-lang/time
+        {:git/url "https://github.com/jolt-lang/time.git"
+         :git/sha "80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c"}
         jolt-lang/db
         {:git/url "https://github.com/casselc/db.git"
-         :git/sha "cb06349c7ffe55e423021e402d4f182f4a27bcf7"}
-        ;; Preserve the already selected provider, including Intel Homebrew's
-        ;; OpenSSL path. Do not let transitive version traversal choose it.
+         :git/sha "3f724e7e1119161a44a70a47f0d9a0f3f365f704"}
+        ;; Upstream now includes Intel Homebrew's OpenSSL path.
         jolt-lang/jolt-crypto
-        {:git/url "https://github.com/casselc/jolt-crypto.git"
-         :git/sha "649c993780a0f269938c9c6afa3bae7e9709bb48"}
+        {:git/url "https://github.com/jolt-lang/crypto.git"
+         :git/sha "3eee8b0578e7643070919e7c4ed65f817c91fb12"}
         io.github.chucklehead-dev/jolt-otel-clickhouse
         {:git/url "https://github.com/chucklehead-dev/jolt-otel-clickhouse.git"
          :git/sha "e5190e8573328ddc03912da227e5f48d00bab6d8"}
@@ -32,7 +37,26 @@
          :git/sha "0f51b99101bc5e840f957c073f87b6f877309a25"}}
 
  :aliases
- {:stock-span-codec
+ {:runtime-compat
+  ;; The typed byte-slice API requires Jolt >= 0.8.32.
+  {:override-deps {io.github.casselc/jolt-net
+                   {:git/url "https://github.com/casselc/jolt-net.git"
+                    :git/sha "8b1794b79258452ca9e8952dde87265cc147d325"}}}
+
+  :upstream-json
+  {:override-deps {org.clojure/data.json {:mvn/version "2.5.2"}}}
+
+  ;; Upstream http-client needs Jolt >= 0.8.25. Exercise both SDK identities.
+  :upstream-http-client
+  {:override-deps
+   {io.github.casselc/http-client
+    {:git/url "https://github.com/jolt-lang/http-client.git"
+     :git/sha "7e522ac4f2e0e918b288c3a8b87d529361e09fa7"}
+    jolt-lang/http-client
+    {:git/url "https://github.com/jolt-lang/http-client.git"
+     :git/sha "7e522ac4f2e0e918b288c3a8b87d529361e09fa7"}}}
+
+  :stock-span-codec
   {:extra-deps {io.github.chucklehead-dev/jolt-codec
                 {:git/url "https://github.com/chucklehead-dev/jolt-otel-clickhouse.git"
                  :git/sha "c75579b90a9089bcbdcb195ebd18d15d16ee0082"
@@ -73,7 +97,7 @@
    :extra-deps
    {io.github.chucklehead-dev/jolt-hegel
     {:git/url "https://github.com/chucklehead-dev/jolt-hegel.git"
-     :git/sha "b214f769983211431c74e427f0f35553cfba7b34"}}
+     :git/sha "21f20a3b534aa1ab0d1eb39a481ced00fef2e948"}}
    :main-opts ["-m" "oscope.headless-test-runner"]}
 
   :test
@@ -81,21 +105,21 @@
    :extra-deps
    {io.github.chucklehead-dev/jolt-hegel
     {:git/url "https://github.com/chucklehead-dev/jolt-hegel.git"
-     :git/sha "b214f769983211431c74e427f0f35553cfba7b34"}
-    io.github.casselc/glitter
-    {:git/url "https://github.com/casselc/glitter.git"
-     :git/sha "f4e3eb83015566e4cadaedd7f5e8ad80dc57404f"}
-    io.github.casselc/glimmer
-    {:git/url "https://github.com/casselc/glimmer.git"
-     :git/sha "6dab5597dc0d912793fe175d0d3cbb9e75f11426"}}
+     :git/sha "21f20a3b534aa1ab0d1eb39a481ced00fef2e948"}
+    io.github.jlt-commons/glitter
+    {:git/url "https://github.com/jlt-commons/glitter.git"
+     :git/sha "bac102a0d53aee4866c4c8fa05046eec74e4d275"}
+    jolt-lang/glimmer
+    {:git/url "https://github.com/jolt-lang/glimmer.git"
+     :git/sha "d5e1a3933a4fb2a67c9027f482132a53fda7eeed"}}
    :main-opts ["-m" "oscope.test-runner"]}
 
   :test-chdb
   {:extra-paths ["test"]
    :extra-deps
-   {io.github.casselc/glitter
-    {:git/url "https://github.com/casselc/glitter.git"
-     :git/sha "f4e3eb83015566e4cadaedd7f5e8ad80dc57404f"}}
+   {io.github.jlt-commons/glitter
+    {:git/url "https://github.com/jlt-commons/glitter.git"
+     :git/sha "bac102a0d53aee4866c4c8fa05046eec74e4d275"}}
    :main-opts ["-m" "oscope.chdb-test-runner"]}
 
   :test-typed-socket
@@ -120,11 +144,11 @@
    ;; identities. This alias does not alter ordinary production dependencies.
    :override-deps
    {jolt-lang/time
-    {:git/url "https://github.com/chucklehead-dev/time.git"
-     :git/sha "2494b21b25cd959573c3e6050cd475e4bf302fdb"}
+    {:git/url "https://github.com/jolt-lang/time.git"
+     :git/sha "80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c"}
     io.github.jolt-lang/time
-    {:git/url "https://github.com/chucklehead-dev/time.git"
-     :git/sha "2494b21b25cd959573c3e6050cd475e4bf302fdb"}}
+    {:git/url "https://github.com/jolt-lang/time.git"
+     :git/sha "80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c"}}
    :extra-deps
    {io.github.chucklehead-dev/jolt-aspect-packs
     {:git/url "https://github.com/chucklehead-dev/jolt-aspect-packs.git"
@@ -196,30 +220,30 @@
 
   :native
   {:extra-deps
-   {io.github.casselc/glitter
-    {:git/url "https://github.com/casselc/glitter.git"
-     :git/sha "f4e3eb83015566e4cadaedd7f5e8ad80dc57404f"}}
+   {io.github.jlt-commons/glitter
+    {:git/url "https://github.com/jlt-commons/glitter.git"
+     :git/sha "bac102a0d53aee4866c4c8fa05046eec74e4d275"}}
    :main-opts ["-m" "oscope.ui.native"]}
 
   :live-native
   {:extra-deps
-   {io.github.casselc/glitter
-    {:git/url "https://github.com/casselc/glitter.git"
-     :git/sha "f4e3eb83015566e4cadaedd7f5e8ad80dc57404f"}}
+   {io.github.jlt-commons/glitter
+    {:git/url "https://github.com/jlt-commons/glitter.git"
+     :git/sha "bac102a0d53aee4866c4c8fa05046eec74e4d275"}}
    :main-opts ["-m" "oscope.live-main" "native"]}
 
   :native-server
   {:extra-deps
-   {io.github.casselc/glitter
-    {:git/url "https://github.com/casselc/glitter.git"
-     :git/sha "f4e3eb83015566e4cadaedd7f5e8ad80dc57404f"}}
+   {io.github.jlt-commons/glitter
+    {:git/url "https://github.com/jlt-commons/glitter.git"
+     :git/sha "bac102a0d53aee4866c4c8fa05046eec74e4d275"}}
    :main-opts ["-m" "oscope.native-server-main"]}
 
   :glimmer-native
   {:extra-deps
-   {io.github.casselc/glimmer
-    {:git/url "https://github.com/casselc/glimmer.git"
-     :git/sha "6dab5597dc0d912793fe175d0d3cbb9e75f11426"}
+   {jolt-lang/glimmer
+    {:git/url "https://github.com/jolt-lang/glimmer.git"
+     :git/sha "d5e1a3933a4fb2a67c9027f482132a53fda7eeed"}
     io.github.jolt-lang/glimmer-gtk
     {:git/url "https://github.com/jolt-lang/glimmer-gtk.git"
      :git/sha "ce79d45698d36ccf496397bb85974e3cce6abfd8"}}
@@ -227,9 +251,9 @@
 
   :live-glimmer-native
   {:extra-deps
-   {io.github.casselc/glimmer
-    {:git/url "https://github.com/casselc/glimmer.git"
-     :git/sha "6dab5597dc0d912793fe175d0d3cbb9e75f11426"}
+   {jolt-lang/glimmer
+    {:git/url "https://github.com/jolt-lang/glimmer.git"
+     :git/sha "d5e1a3933a4fb2a67c9027f482132a53fda7eeed"}
     io.github.jolt-lang/glimmer-gtk
     {:git/url "https://github.com/jolt-lang/glimmer-gtk.git"
      :git/sha "ce79d45698d36ccf496397bb85974e3cce6abfd8"}}

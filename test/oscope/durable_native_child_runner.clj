@@ -88,7 +88,7 @@
 (defn- launch! [executable directory kind index arguments timeout]
   (let [out (java.io.File. (str directory "/" kind "-" index ".log"))
         err (java.io.File. (str directory "/" kind "-" index ".err"))
-        command (into [executable "-Srepro" "-A:test-durable" "-m"
+        command (into [executable "-Srepro" (child/test-alias "test-durable") "-m"
                        "oscope.durable-native-child-runner"] arguments)
         ;; Independent Linux guardian survives an abrupt fixture-parent exit.
         ;; It bounds the leaf; only a valid final receipt proves joined ownership.

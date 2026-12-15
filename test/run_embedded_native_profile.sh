@@ -61,9 +61,20 @@ run_fixture() {
     seal=$5
     marker=$6
     cd -- "$fixture_dir"
+    if [[ ${OSCOPE_TEST_UPSTREAM_HTTP:-0} == 1 ]]; then
+      exec "$jolt_bin" -Srepro -M:upstream-http-client:test "$mode" "$fixture_root" "$seal" "$marker"
+    fi
     exec "$jolt_bin" -Srepro -M:test "$mode" "$fixture_root" "$seal" "$marker"
   ' bash "$fixture_dir" "$jolt_bin" "$mode" "$work_root/fixture-root" "$seal" "$marker" \
     >> "$child_output" 2>&1
+}
+
+# Only grep's no-match result is safe. A missing tool or unreadable log fails.
+output_is_clean() {
+  local status=0
+  grep -aF -e application-secret -e remote-secret -e fixture.confirmed \
+    -e authoritative "$child_output" >/dev/null || status=$?
+  [[ "$status" == 1 ]]
 }
 
 # Do not accept an early or preexisting proof marker. The writer has no marker
@@ -78,8 +89,7 @@ if run_fixture writer \
   && test "$(wc -l < "$marker")" = 1 \
   && test "$(cat "$marker")" = generation-match \
   && run_fixture mutant \
-  && ! rg -q --fixed-strings -e application-secret -e remote-secret \
-       -e fixture.confirmed -e authoritative "$child_output"
+  && output_is_clean
 then
   write-receipt passed
   completed=true

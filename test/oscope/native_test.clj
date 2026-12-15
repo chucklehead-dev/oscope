@@ -15,6 +15,12 @@
       (< attempt 500) (do (Thread/sleep 2) (recur (inc attempt)))
       :else false)))
 
+(deftest glimmer-preserves-timed-host-deref
+  (let [p (promise)]
+    (is (= :timeout (deref p 1 :timeout)))
+    (deliver p :delivered)
+    (is (= :delivered (deref p 1000 :timeout)))))
+
 (deftest glitter-renders-headlessly
   (let [r (renderer/renderer)
         root (atom {:tag-name "window" :children []})

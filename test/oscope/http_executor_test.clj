@@ -18,11 +18,9 @@
     (wait-for! started-a "first worker entered its task")
     (wait-for! started-b "second worker entered its task")))
 
-(deftest jolt-thread-pool-capacity-is-an-explicit-negative-control
-  ;; Jolt 0.8.6 retains this task even though the constructor receives a
-  ;; one-element ArrayBlockingQueue. Keep the control beside the wrapper proof:
-  ;; removing wrapper admission makes the next test fail for the demonstrated
-  ;; reason instead of merely asserting an implementation detail.
+(deftest raw-thread-pool-capacity-across-runtimes
+  ;; The floor accepts overflow. The stock upgrade enforces queue capacity.
+  ;; The wrapper below must enforce its own bound on both implementations.
   (let [gate (promise)
         executor (ThreadPoolExecutor.
                   2 2 0 TimeUnit/MILLISECONDS (ArrayBlockingQueue. 1))]
@@ -30,13 +28,20 @@
       (submit-blocked-pair! #(.execute executor %) gate)
       (.execute executor (fn [] :queued))
       (is (= 1 (.size (.getQueue executor))))
-      (is (= :accepted
-             (try
-               (.execute executor (fn [] :overflow))
-               :accepted
-               (catch Throwable _ :rejected)))
-          "the raw modeled executor does not enforce its advisory capacity")
-      (is (= 2 (.size (.getQueue executor))))
+      (let [version (System/getProperty "jolt.version")
+            outcome (try
+                      (.execute executor (fn [] :overflow))
+                      :accepted
+                      (catch Throwable t
+                        (if (= "java.util.concurrent.RejectedExecutionException"
+                               (.getName (class t)))
+                          :rejected
+                          (throw t))))]
+        (when (str/starts-with? version "v0.8.6")
+          (is (= :accepted outcome)))
+        (when (= version "v0.8.34")
+          (is (= :rejected outcome)))
+        (is (= (if (= :accepted outcome) 2 1) (.size (.getQueue executor)))))
       (finally
         (deliver gate true)
         (.shutdown executor)

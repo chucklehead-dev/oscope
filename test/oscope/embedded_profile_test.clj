@@ -51,7 +51,10 @@
              (fn [command options bounds]
                (let [index (parse-long (last command))]
                  (swap! calls conj index)
-                 (is (= ["/bin/sleep" "-Srepro" "-A:test-typed-socket" "-m"
+                 (is (= ["/bin/sleep" "-Srepro"
+                         (if (= "1" (System/getenv "OSCOPE_TEST_RUNTIME_COMPAT"))
+                           "-A:runtime-compat:test-typed-socket" "-A:test-typed-socket")
+                         "-m"
                          "oscope.typed-socket-test-runner" "--fixture" (str index)]
                         command))
                  (is (= {:timeout-ms 120000 :settlement-ms 5000} bounds))
@@ -171,6 +174,7 @@
 (def ^:private expected-profile-deps
   '#{io.github.casselc/otel
      io.github.chucklehead-dev/jolt-chdb
+     jolt-lang/time io.github.jolt-lang/time jolt-lang/jolt-crypto
      jolt-lang/db
      io.github.chucklehead-dev/jolt-otel-clickhouse
      metosin/malli
@@ -182,8 +186,8 @@
            "io.github.casselc/otel/8110c12f058e1d6902fe6dad0f370d9a8b3a2ec2/"]]
    :chdb [["chucklehead-dev_jolt-chdb.git"
            "io.github.chucklehead-dev/jolt-chdb"]
-          ["https___github.com_chucklehead-dev_jolt-chdb.git/3e3141fd29b335aa7bf2b6039fed7b3bbb4ebe04/"
-           "io.github.chucklehead-dev/jolt-chdb/3e3141fd29b335aa7bf2b6039fed7b3bbb4ebe04/"]]
+          ["https___github.com_chucklehead-dev_jolt-chdb.git/6e30933169a39fb4f2f1fcf25150802f81e8e5f0/"
+           "io.github.chucklehead-dev/jolt-chdb/6e30933169a39fb4f2f1fcf25150802f81e8e5f0/"]]
    :historical-chdb [["chucklehead-dev_jolt-chdb.git"
                       "io.github.chucklehead-dev/jolt-chdb"]
                      ["https___github.com_chucklehead-dev_jolt-chdb.git/dbc2db22130c7e783739c79bc24691dcbba21906/"
@@ -196,8 +200,8 @@
                ["https___github.com_casselc_data.json.git/97298fd8a67a6d4ee3eb1346d5e184beb9565b90/"
                 "org.clojure/data.json/97298fd8a67a6d4ee3eb1346d5e184beb9565b90/"]]
    :current-db [["casselc_db.git" "jolt-lang/db"]
-                ["https___github.com_casselc_db.git/cb06349c7ffe55e423021e402d4f182f4a27bcf7/"
-                 "jolt-lang/db/cb06349c7ffe55e423021e402d4f182f4a27bcf7/"]]
+                ["https___github.com_casselc_db.git/3f724e7e1119161a44a70a47f0d9a0f3f365f704/"
+                 "jolt-lang/db/3f724e7e1119161a44a70a47f0d9a0f3f365f704/"]]
    :reviewed-db [["casselc_db.git" "jolt-lang/db"]
                  ["https___github.com_casselc_db.git/6db791634e5a4c65c24646833b2e82d3a5d7a121/"
                   "jolt-lang/db/6db791634e5a4c65c24646833b2e82d3a5d7a121/"]]

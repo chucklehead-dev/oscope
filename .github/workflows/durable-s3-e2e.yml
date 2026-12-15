@@ -124,7 +124,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: chucklehead-dev/jolt-chdb
-          ref: 3e3141fd29b335aa7bf2b6039fed7b3bbb4ebe04
+          ref: 6e30933169a39fb4f2f1fcf25150802f81e8e5f0
           path: .qualification/jolt-chdb
           persist-credentials: false
       - name: Checkout canonical Durable aspect pack
@@ -157,7 +157,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends uuid-dev
       - name: Provision pinned Chez for the aspect compiler
-        run: make -C .qualification/jolt deps JOLT_SYSTEM_CHEZ=
+        run: |
+          # tools/version.sh uses git rev-parse --short. Keep the pinned
+          # banner stable as the fork's object count grows.
+          git -C .qualification/jolt config core.abbrev 8
+          make -C .qualification/jolt deps JOLT_SYSTEM_CHEZ=
       - name: Assert aspect compiler version
         run: >-
           test "$(.qualification/jolt/bin/jolt --version)"

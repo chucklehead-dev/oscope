@@ -7,11 +7,11 @@
    :git/sha "932444043c0c06f9e295ba4963419b2481e9dd07"}
   ;; Match the actual fresh reader's test alias under both coordinate names.
   jolt-lang/time
-  {:git/url "https://github.com/chucklehead-dev/time.git"
-   :git/sha "2494b21b25cd959573c3e6050cd475e4bf302fdb"}
+  {:git/url "https://github.com/jolt-lang/time.git"
+   :git/sha "80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c"}
   io.github.jolt-lang/time
-  {:git/url "https://github.com/chucklehead-dev/time.git"
-   :git/sha "2494b21b25cd959573c3e6050cd475e4bf302fdb"}
+  {:git/url "https://github.com/jolt-lang/time.git"
+   :git/sha "80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c"}
   io.github.chucklehead-dev/oscope {:local/root "../.."}
   ;; Historical woven producer stays on its pre-owned-output exporter. The
   ;; ordinary app and fresh-reader graph retain the current root dependencies.

@@ -1,0 +1,36 @@
+{:date "2026-12-14" :platform :linux-amd64
+ :driver {:pr 304 :merge "2b340febd5b700f2ed50d388c61dd1cdf32917e7"
+          :tested-head "3b26869d24090863b693d2f6cf325c5ae626a235" :checks-passed 20}
+ :runtime "0.8.34" :floor-control "0.8.6" :libchdb "26.7.3"
+ :local-driver-override? false :oscope-hosted-ci? false
+ :hegel {:version "0.9.2" :lib "0.53.2" :seed "18446744073709551615" :valid 60}
+ :embedded-runner-sha256 "3a36c26a572159fd8bc0a14a9fee7cb39af827a78f51b80eef419100b1ab2ba6"
+ :evidence-root "/home/chuck/ai-src/artifacts/jolt-0834-compat-20261214"
+ :failed-attempts {"pub-headless.log" :loopback-connect-error-2
+                   "pub-socket.log" :child-legacy-net
+                   "pub-durable.log" :child-legacy-net
+                   "pub-durable2.log" :test-var-definition-order}
+ :sha256
+ {
+  "pub-headless2.log" "aa60cf50a65fd2559bda44ed6128ff30adbdc9404b319dd2fd1fdf72f5d22a0b"
+  "pub-properties.log" "674c8968c970beadf54768c8a0bdc6e644204301a019b3ee7baf3230cc3e8e98"
+  "pub-ui.log" "303592289e29c5f99ea8c8f48762cee6c11d556bf32e00fbaa06e5858ef5e3ca"
+  "pub-time.log" "d9ab18f5b11a5e7456329b93729f6e4ef59910b23d27d2143854e3f344573266"
+  "pub-socket2.log" "6e2c7e45c712c3e066ab0098e94d8eed55050b5a73c5fec5f06915cf08a247f6"
+  "pub-durable3.log" "8064aeae5a5b8d8a7724b921e8031c9f3ef8e3af008f07bc7d20c064465e61f7"
+  "pub-floor.log" "995920406c515f94f897693e5e73b5b7ec9a6f20e10b83f409ea0661d6a9b44e"
+  "pub-browser.log" "f1ad007d70f8508dc43826271e1aabc8d49f460ee6ff32a300ae8bdbb501f4d0"
+  "pub-combined.log" "4bd0e2640252d4ed0435199e60b9e340f63b909c91a841514d1a244b2765b1b9"
+  "pub-combined-headless.log" "74f13096c354d68236cb73313d73cbb2c2ce3eab783625bf9ecc1b1afc3f50ab"
+  "pub-loopback.log" "3c78d839649fb955ad1645c0f2d0562b84be947d890d3627521bc44a756184b2"
+  "pub-headless.log" "a03d1cd3a769d537556916d749636bc195942d0d1402d4c8a4e37e9b6f3d5a60"
+  "pub-socket.log" "86c825d4c215fe42d7a134c7402d1a073a5d7f8fe2774f43c88e917020ce8a4b"
+  "pub-durable.log" "2d5cf0eb0971a9d9beaeaa61672d2ecd66823a7c00c188a77a3aa8710c6b855e"
+  "pub-durable2.log" "3bb92ada0d119daf847fab81e33d019a397baac6997114c3eccd83621dcbe389"
+  "pub-native-final.edn" "507641cf94b6fe09af6c31e2986faa14f54cd485f6f6d78f4f85eb817ec239eb"
+  "pub-http-final.edn" "507641cf94b6fe09af6c31e2986faa14f54cd485f6f6d78f4f85eb817ec239eb"
+  "pub-embedded.cp" "6b2be7ddd7855bf81d0a151512feefccf4f2e61be39a479640c5168d17caddbe"
+  "pub-minimal-embedded-app.cp" "ce29797ddae3965ae6110f0699add17ed1d915c1b3c7e63105dc5813709c7165"
+  "pub-oscope.cp" "c9afbfeda9453c9086167ed2b37b9d2346943c47730001a352c06136843eade9"
+  "pub-combined.cp" "71165e4b3981462ff6406baf884ae9e1161596c310cb095897298209b0199a2e"
+  "pub-embedded-http.cp" "5c7ce0bac11d2631df148f8100563601cf64909f5ec914b94c236fe0732fc749"}}

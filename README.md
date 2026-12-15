@@ -982,7 +982,13 @@ That narrower gate supplements rather than replaces `-M:test`; native adapter,
 real chDB, independent-reader, and standalone receiver coverage remain explicit
 local/release gates below.
 
-Run the real embedded database gate separately. It starts a real loopback
+Run the real embedded database gate separately. It gives each test a fresh
+process because chDB retains its storage path and in-memory tables across
+logical closes. Set JOLT_TEST_CHILD_EXECUTABLE to the same Jolt executable
+used by the parent when it differs from the one on PATH. On stock 0.8.34
+also set OSCOPE_TEST_RUNTIME_COMPAT=1 and run with -M:runtime-compat:test-chdb.
+
+The gate starts a real loopback
 server, ingests spans, logs, and metrics through OTLP/HTTP JSON, queries the
 canonical live source, renders the viewer, downloads Parquet, proves viewer
 traffic does not change telemetry counts, and closes the lifecycle twice:
@@ -1110,20 +1116,26 @@ env JOLT_CHDB_LIB=/path/to/libchdb.so \
 
 ## Exact dependency baselines
 
-- `casselc/otel` `0c50b0f8254713ce9df8a3f201f345b1854000b8`
+- `casselc/otel` `38278ab4cf3b7bad7ed817170ca7e380122068b3`
 - resolved OTLP transport `casselc/http-client`
   `eab6b78d5957f88690faf6768360572a3f185341`
-- `chucklehead-dev/jolt-otel-clickhouse` `14a2998a27f64a9bff329811461be9157a00c849`
+- `chucklehead-dev/jolt-otel-clickhouse` `e5190e8573328ddc03912da227e5f48d00bab6d8`
 - `chucklehead-dev/jolt-otel-viewer` `5723a7c28c3bb3ae7cb27f9856b90463e77df523`
-- `chucklehead-dev/jolt-chdb` `dbc2db22130c7e783739c79bc24691dcbba21906`
+- `chucklehead-dev/jolt-chdb` `6e30933169a39fb4f2f1fcf25150802f81e8e5f0`
+  (historical Durable recovery baseline `dbc2db22130c7e783739c79bc24691dcbba21906`)
 - `chucklehead-dev/jolt-aspect-packs` `d5f42a309ac52ccd8dfa54d256fa2fa502d1fd7c`
 - `casselc/jolt` `f00bc93bdd8274b14087b74272aadeffb60e0447`
   (woven Durable compiler, `jolt v0.8.6-5-gf00bc93b`)
 - `casselc/jolt-http` `35d1d7f9ebdc796ee9bd4c80745298b2c8b7fdf8`
-- `casselc/glitter` `f4e3eb83015566e4cadaedd7f5e8ad80dc57404f`
-- `casselc/glimmer` `6dab5597dc0d912793fe175d0d3cbb9e75f11426`
+- `jlt-commons/glitter` `bac102a0d53aee4866c4c8fa05046eec74e4d275`
+- `jolt-lang/glimmer` `d5e1a3933a4fb2a67c9027f482132a53fda7eeed`
+- `jolt-lang/time` `80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c`
+- `jolt-lang/crypto` `3eee8b0578e7643070919e7c4ed65f817c91fb12`
 - `jolt-lang/glimmer-gtk` `ce79d45698d36ccf496397bb85974e3cce6abfd8`
-- `casselc/data.json` `932444043c0c06f9e295ba4963419b2481e9dd07`
+- `casselc/data.json` `0f51b99101bc5e840f957c073f87b6f877309a25`
+
+See the [fork register and migration decisions](research/runtime-compat-20261214/forks.md)
+for the comparison aliases and embedded profile differences.
 
 The hosted headless gate inspects the resolved classpath and rejects the prior
 ClickHouse exporter coordinate instead of trusting this list or `deps.edn`

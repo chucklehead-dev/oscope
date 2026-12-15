@@ -8,6 +8,10 @@
             [oscope.durable-s3-integration-test :as s3-fixture]
             [oscope.durable-native-child-runner :as runner]))
 
+(def ^:private expected-alias
+  (if (= "1" (System/getenv "OSCOPE_TEST_RUNTIME_COMPAT"))
+    "-A:runtime-compat:test-durable" "-A:test-durable"))
+
 (deftest lease-renewal-observer-preserves-v1-fractional-seconds
   ;; PURE observer control: no native connection, writer, or backend operation.
   (let [await! (ns-resolve 'oscope.durable-integration-test
@@ -190,7 +194,7 @@
         (runner/run-reader! :s3 root settled)))
     (is (true? @settled))
     (is (= [["/usr/bin/timeout" "--kill-after=5s" "30s"
-             "/approved/root-jolt" "-Srepro" "-A:test-durable" "-m"
+             "/approved/root-jolt" "-Srepro" expected-alias "-m"
              "oscope.durable-native-child-runner" "--reader" "s3"
              "/public/sealed-head.json"]
             {:timeout-ms 35000 :settlement-ms 5000}]
@@ -248,7 +252,7 @@
         (is (= {:test 6 :pass 12 :fail 0 :error 0} (:totals result)))
         (is (= 6 (count @calls)))
         (is (every? #(= {:timeout-ms 60000 :settlement-ms 5000} (second %)) @calls))
-        (is (= ["/approved/jolt" "-Srepro" "-A:test-durable" "-m"
+        (is (= ["/approved/jolt" "-Srepro" expected-alias "-m"
                 "oscope.durable-native-child-runner" "--fixture" "0"]
                (ffirst @calls)))))
     (reset! calls [])
