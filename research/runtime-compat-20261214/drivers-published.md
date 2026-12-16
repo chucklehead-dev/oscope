@@ -49,16 +49,34 @@ runtime.
 
 ## Hosted qualification boundary
 
-The 0.8.34 UI and HTTP job installs the GTK 4 runtime and compiles the test
-namespaces in a separate process before opening the loopback listener.
-On two hosted runs and locally, the cold compilation path reported
-`jolt.net wake-read` with native error 2 and the listener refused the export.
-Resolving `jolt.ffi/errno` ahead of time alone did not help. The same 53
-assertions passed locally with the compiled namespaces. This gate tests a
-fresh process with a populated compilation cache. Cold-cache startup remains
-an open networking issue for promotion. No socket error is suppressed or
-retried, and the production runtime selection is unchanged.
+The original 0.8.34 UI and HTTP job precompiled the test namespaces after
+cold runs reported native error 2 in `jolt.net wake-read`. The [published
+fix](https://github.com/casselc/jolt-net/pull/19) captures errno at the
+native boundary. The compatibility alias now selects 7305478. CI starts
+the listener tests in a separate empty compilation cache and checks the
+log for reactor errors. Production selection is unchanged.
 
 Two source-built 0.8.6 jobs also set Git's local abbreviation length to
 eight. The default grew to nine on the hosted checkouts. The source SHAs,
 expected version strings and exact equality checks remain unchanged.
+
+## Published jolt-net requalification, December 15
+
+Local Linux amd64, stock Jolt 0.8.34, Chez 10.4.1 and chDB 26.7.3.
+The compatibility HTTP classpath contained exactly one published jolt-net
+at 730547884ae5480a97448e8b9d94804ee1ef773c. No local library overrides.
+
+| Gate | Passing tests / assertions |
+|---|---|
+| Empty-cache UI and Langfuse HTTP | 8 / 53 |
+| Upstream JSON and HTTP together | 282 / 2,413 |
+| Embedded HTTP | All five native receipt checks passed |
+| Hegel properties and configuration swarm | 6 / 34, seed 20261215, 60 valid swarm cases |
+| Headless | 364 / 3,565 |
+| Typed sockets | 5 / 158 |
+| Durable | 131 / 1,719 plus 6 native fixtures / 86 |
+
+The first Durable run found a hard-coded /tmp expectation with an isolated
+TMPDIR. The assertion now uses java.io.tmpdir, matching the runtime default.
+Durable passed with that same isolated directory. No runtime code changed.
+The [server trial](server-retirement.md) runs separately from these gates.

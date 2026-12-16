@@ -1,5 +1,7 @@
 # Published driver qualification · 2026-12-14
 
+See the [server retirement trial](server-retirement.md) for the Plumeria and ring-chez results.
+
 The [December 15 qualification](drivers-published.md) covers the current published driver.
 
 See the [subsequent published DB qualification](db-published.md) for the new DB pin and native fixture isolation.
