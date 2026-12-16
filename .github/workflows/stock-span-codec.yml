@@ -53,8 +53,8 @@ jobs:
           echo "JOLT_CHDB_LIB=$task_dir/libchdb.so" >> "$GITHUB_ENV"
       - name: Check options and reject a no-op codec fixture
         run: |
-          # Resolve the shared graph through the same Central endpoint as runtime-compat.
-          "$JOLT_BIN" -Srepro -Sdeps '{:mvn/repos {"central" {:url "https://repo.maven.apache.org/maven2/"}} :paths ["src" "test"]}' \
+          # Allow the Central mirror when hosted runners are rate-limited.
+          "$JOLT_BIN" -Srepro -Sdeps '{:mvn/repos {"central" {:url "https://repo.maven.apache.org/maven2/"} "central-mirror" {:url "https://maven-central.storage-download.googleapis.com/maven2/"}} :paths ["src" "test"]}' \
             -m oscope.json-reader-test
           "$JOLT_BIN" -Srepro -A:stock-json-reader -Sdeps '{:paths ["src" "test"]}' \
             -m oscope.json-reader-native-test
