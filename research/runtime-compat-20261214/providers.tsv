@@ -17,7 +17,7 @@ deps.edn	:root	:deps	jolt-lang/db	https://github.com/casselc/db.git	cb06349c7ffe
 deps.edn	:root	:deps	jolt-lang/jolt-crypto	https://github.com/jolt-lang/crypto.git	3eee8b0578e7643070919e7c4ed65f817c91fb12	.
 deps.edn	:root	:deps	jolt-lang/time	https://github.com/jolt-lang/time.git	80e5fc22d9ddd8ee2f2f525580fbc643d0ecba4c	.
 deps.edn	:root	:deps	org.clojure/data.json	https://github.com/casselc/data.json.git	0f51b99101bc5e840f957c073f87b6f877309a25	.
-deps.edn	:runtime-compat	:override-deps	io.github.casselc/jolt-net	https://github.com/casselc/jolt-net.git	8b1794b79258452ca9e8952dde87265cc147d325	.
+deps.edn	:runtime-compat	:override-deps	io.github.casselc/jolt-net	https://github.com/casselc/jolt-net.git	730547884ae5480a97448e8b9d94804ee1ef773c	.
 deps.edn	:stock-json-reader	:extra-deps	io.github.chucklehead-dev/jolt-codec	https://github.com/chucklehead-dev/jolt-otel-clickhouse.git	c75579b90a9089bcbdcb195ebd18d15d16ee0082	incubator/codec
 deps.edn	:stock-span-codec	:extra-deps	io.github.chucklehead-dev/jolt-codec	https://github.com/chucklehead-dev/jolt-otel-clickhouse.git	c75579b90a9089bcbdcb195ebd18d15d16ee0082	incubator/codec
 deps.edn	:test	:extra-deps	io.github.chucklehead-dev/jolt-hegel	https://github.com/chucklehead-dev/jolt-hegel.git	21f20a3b534aa1ab0d1eb39a481ced00fef2e948	.

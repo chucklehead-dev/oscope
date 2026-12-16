@@ -45,19 +45,21 @@ jobs:
         run: |
           "$JOLT_BIN" -Srepro -P -A:runtime-compat:test-headless
           "$JOLT_BIN" -Srepro -A:runtime-compat:test-headless -m hegel.install
-      # With a cold 0.8.34 compilation cache the loopback server can fail
-      # in jolt.net wake-read (errno 2). Compile without opening a listener,
-      # then run every assertion once in a fresh process.
-      - name: Compile HTTP and UI test namespaces
+      - name: Upstream HTTP client and UI adapters on a cold cache
         run: |
-          "$JOLT_BIN" -Srepro -A:runtime-compat:upstream-http-client:test -e \
-            "(require 'oscope.native-test 'oscope.langfuse-profile-test) (shutdown-agents)"
-      - name: Upstream HTTP client and UI adapters
-        run: |
+          set -euo pipefail
+          # Keep dependency resolution and Hegel installation out of the first
+          # listener's compilation cache. A warm cache can hide a lost errno.
+          export JOLT_CACHE_DIR="$(mktemp -d)"
           "$JOLT_BIN" -Srepro -A:runtime-compat:upstream-http-client:test -e \
             "(require 'oscope.native-test 'oscope.langfuse-profile-test)
              (let [r (clojure.test/run-tests 'oscope.native-test 'oscope.langfuse-profile-test)]
-               (System/exit (if (and (pos? (:test r)) (zero? (+ (:fail r) (:error r)))) 0 1)))"
+               (System/exit (if (and (pos? (:test r)) (zero? (+ (:fail r) (:error r)))) 0 1)))" \
+            2>&1 | tee "$RUNNER_TEMP/cold-http.log"
+          # A background reactor can die even if every assertion passes.
+          if grep -F 'jolt.net ' "$RUNNER_TEMP/cold-http.log" | grep -F 'Native error'; then
+            exit 1
+          fi
       - name: Upstream JSON and HTTP together
         run: |
           central='{:mvn/repos {"central" {:url "https://repo.maven.apache.org/maven2/"}}}'
@@ -100,6 +102,7 @@ jobs:
         with:
           name: runtime-compat-oscope-${{ matrix.chdb }}
           path: |
+            ${{ runner.temp }}/cold-http.log
             ${{ runner.temp }}/properties.log
             ${{ runner.temp }}/aggregate.log
             ${{ runner.temp }}/socket.log

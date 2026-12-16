@@ -41,7 +41,7 @@
   ;; The typed byte-slice API requires Jolt >= 0.8.32.
   {:override-deps {io.github.casselc/jolt-net
                    {:git/url "https://github.com/casselc/jolt-net.git"
-                    :git/sha "8b1794b79258452ca9e8952dde87265cc147d325"}}}
+                    :git/sha "730547884ae5480a97448e8b9d94804ee1ef773c"}}}
 
   :upstream-json
   {:override-deps {org.clojure/data.json {:mvn/version "2.5.2"}}}
